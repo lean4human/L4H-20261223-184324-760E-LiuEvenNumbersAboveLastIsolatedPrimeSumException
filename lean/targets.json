@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-184324-760E-LiuEvenNumbersAboveLastIsolatedPrimeSumException",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5217c19fdb1612cfad60425f0493af725b0009ca4520bdf4853e27e7399a597b",
+      "source": {
+        "revision": "60b813419648647bfb3e461ef25a4a16ae8d48ba",
+        "path": "README.md",
+        "sha256": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9",
+        "authors": [
+          "Liu Junhui"
+        ],
+        "locator": "Liu Junhui, OEIS A398551, revision twenty four, lines five to seven, the last term conjecture for sums of two isolated primes.",
+        "prior_credit": "Liu Junhui proposed the threshold in A398551. Alois P. Heinz phrased it as the last exception. Marc Groz had listed the complementary set in A374591. James C. McMahon supplied a finite enumeration. In Open Math Agents, azmiozgen stated the conjecture and hkvst separated the boundary case. The current check of that case comes from jarrettbranch, and Ciphore verified the even numbers from six hundred and thirty through five thousand and reduced the remaining question to two cases."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call a prime $p$ isolated if neither $p-2$ nor $p+2$ is prime. Let $E$ be the set of positive even integers that are not sums of two isolated primes, allowing equal summands.\n\nIs $628$ the largest element of $E$? That is, does $628$ belong to $E$, and can every even integer $n>628$ be written as $p+q$ with both $p$ and $q$ isolated primes?\n\nThe endpoint has already been checked. The first even number above it has the representation $630=23+607$.",
+          "title": "The last exception to writing an even number as a sum of two isolated primes",
+          "value": "The last listed exception is known to be missing. The question asks whether every larger even integer has a representation with both primes isolated."
+        },
+        "zh": {
+          "statement": "若素数 $p$ 满足 $p-2$ 和 $p+2$ 都不是素数，就称 $p$ 为孤立素数。令 $E$ 为不能写成两个孤立素数之和的正偶数构成的集合，两个加数允许相同。\n\n$628$ 是 $E$ 的最大元素吗？也就是说，$628$ 是否属于 $E$，而每个大于 $628$ 的偶数 $n$ 都能写成两个孤立素数之和 $n=p+q$？\n\n$628$ 的情形已经验证。紧接着的偶数有表示 $630=23+607$。",
+          "title": "不能写成两个孤立素数之和的最大偶数是六百二十八吗？",
+          "value": "已知表中最后一个例外确实无法表示。这道题问每个更大的偶数能否用两个孤立素数相加得到。"
+        }
+      }
+    }
+  }
 }
