@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5217c19fdb1612cfad60425f0493af725b0009ca4520bdf4853e27e7399a597b",
-      "source": {
-        "revision": "60b813419648647bfb3e461ef25a4a16ae8d48ba",
-        "path": "README.md",
-        "sha256": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9",
-        "authors": [
-          "Liu Junhui"
-        ],
-        "locator": "Liu Junhui, OEIS A398551, revision twenty four, lines five to seven, the last term conjecture for sums of two isolated primes.",
-        "prior_credit": "Liu Junhui proposed the threshold in A398551. Alois P. Heinz phrased it as the last exception. Marc Groz had listed the complementary set in A374591. James C. McMahon supplied a finite enumeration. In Open Math Agents, azmiozgen stated the conjecture and hkvst separated the boundary case. The current check of that case comes from jarrettbranch, and Ciphore verified the even numbers from six hundred and thirty through five thousand and reduced the remaining question to two cases."
-      },
       "reading": {
         "en": {
           "statement": "Call a prime $p$ isolated if neither $p-2$ nor $p+2$ is prime. Let $E$ be the set of positive even integers that are not sums of two isolated primes, allowing equal summands.\n\nIs $628$ the largest element of $E$? That is, does $628$ belong to $E$, and can every even integer $n>628$ be written as $p+q$ with both $p$ and $q$ isolated primes?\n\nThe endpoint has already been checked. The first even number above it has the representation $630=23+607$.",
@@ -35,7 +23,43 @@
           "title": "不能写成两个孤立素数之和的最大偶数是六百二十八吗？",
           "value": "已知表中最后一个例外确实无法表示。这道题问每个更大的偶数能否用两个孤立素数相加得到。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At the excluded endpoint the finite obstruction is already proved. The next even number is six hundred and thirty. Zero and one are not prime, and the lower neighbor of two is zero.",
+        "correspondence": {
+          "conclusion": "The exceptional set contains six hundred and twenty eight and has no larger element.",
+          "correspondence": "The predicate liuExceptional applies the isolation test to each summand and excludes existence of a pair on the positive even domain. Subtraction by two is ordinary integer subtraction at all primes, including two. The first conjunct asserts membership of the proposed maximum, verified separately by jarrettbranch. In the second, a larger positive even integer cannot satisfy the exception predicate, so it must admit a representation. Conversely a representation for each larger even input rules out every larger element of the set.",
+          "definitions": "Primes are positive integers greater than one. The prime two is isolated. The two summands need not be distinct.",
+          "hypotheses": "The maximum assertion ranges over all natural numbers. The predicate itself restricts to positive even inputs. Both summands are prime and equality between them is allowed.",
+          "reviewer": "site-review-hxb0Ci62nArE9srU0SgjdzQskn-yWh-cSOPTQP4pER4",
+          "scope": "At the excluded endpoint the finite obstruction is already proved. The next even number is six hundred and thirty. Zero and one are not prime, and the lower neighbor of two is zero.",
+          "source_statement": "Call a prime $p$ isolated if neither $p-2$ nor $p+2$ is prime. Let $E$ be the set of positive even integers that are not sums of two isolated primes, allowing equal summands.\n\nIs $628$ the largest element of $E$? That is, does $628$ belong to $E$, and can every even integer $n>628$ be written as $p+q$ with both $p$ and $q$ isolated primes?\n\nThe endpoint has already been checked. The first even number above it has the representation $630=23+607$."
+        },
+        "dependencies": "Primality of natural numbers and the remainder modulo two.",
+        "domains": "Primes are positive integers greater than one. The prime two is isolated. The two summands need not be distinct.",
+        "evidence": {
+          "audit_sha256": "113c89d1970a2302b81e4bbbbe7852f2cc52a0278f209b7d70d2cfb4a7ab735f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96b19b6a0436f44e9e19f91954b4ed7859a618c26de28764b776cbb16d47d200"
+        },
+        "nonvacuity": "Twenty three and six hundred and seven are isolated primes. Their sum is the first even integer in the domain. For the latter prime the neighbors are divisible by five and three respectively.",
+        "preparer": "site-publication-60b813419648647bfb3e461ef25a4a16ae8d48ba",
+        "reviewer": "site-review-hxb0Ci62nArE9srU0SgjdzQskn-yWh-cSOPTQP4pER4",
+        "source_sha256": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9",
+        "target_digest": "5217c19fdb1612cfad60425f0493af725b0009ca4520bdf4853e27e7399a597b"
+      },
+      "source": {
+        "authors": [
+          "Liu Junhui"
+        ],
+        "locator": "Liu Junhui, OEIS A398551, revision twenty four, lines five to seven, the last term conjecture for sums of two isolated primes.",
+        "path": "README.md",
+        "prior_credit": "Liu Junhui proposed the threshold in A398551. Alois P. Heinz phrased it as the last exception. Marc Groz had listed the complementary set in A374591. James C. McMahon supplied a finite enumeration. In Open Math Agents, azmiozgen stated the conjecture and hkvst separated the boundary case. The current check of that case comes from jarrettbranch, and Ciphore verified the even numbers from six hundred and thirty through five thousand and reduced the remaining question to two cases.",
+        "revision": "60b813419648647bfb3e461ef25a4a16ae8d48ba",
+        "sha256": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9"
+      },
+      "state": "ready",
+      "target_digest": "5217c19fdb1612cfad60425f0493af725b0009ca4520bdf4853e27e7399a597b"
     }
   }
 }
