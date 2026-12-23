@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An isolated prime is a prime p",
+      "id": "prime",
+      "lean_fragment": "Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "neither p-2 nor p+2 is prime",
+      "id": "lower",
+      "lean_fragment": "¬ Nat.Prime (p - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "neither p-2 nor p+2 is prime",
+      "id": "upper",
+      "lean_fragment": "¬ Nat.Prime (p + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Even numbers",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Even numbers",
+      "id": "parity",
+      "lean_fragment": "n % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "628 is the conjectured to be the last term.",
+      "id": "boundary",
+      "lean_fragment": "liuExceptional 628",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "628 is the conjectured to be the last term.",
+      "id": "cutoff",
+      "lean_fragment": "liuExceptional n → n ≤ 628",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sums of two isolated primes",
+      "id": "pair",
+      "lean_fragment": "∃ p q : ℕ, liuIsolatedPrime p ∧ liuIsolatedPrime q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Even numbers that are not sums of two isolated primes.",
+      "id": "sum",
+      "lean_fragment": "p + q = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Even numbers",
+      "id": "positive",
+      "lean_fragment": "0 < n ∧ n % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not sums of two isolated primes",
+      "id": "failure",
+      "lean_fragment": "¬ ∃ p q : ℕ, liuIsolatedPrime p ∧ liuIsolatedPrime q ∧ p + q = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-60b813419648647bfb3e461ef25a4a16ae8d48ba",
+  "reading": {
+    "en": {
+      "contribution": "The last listed exception is known to be missing. The question asks whether every larger even integer has a representation with both primes isolated.",
+      "credit": "Liu Junhui proposed the threshold in A398551. Alois P. Heinz phrased it as the last exception. Marc Groz had listed the complementary set in A374591. James C. McMahon supplied a finite enumeration. In Open Math Agents, azmiozgen stated the conjecture and hkvst separated the boundary case. The current check of that case comes from jarrettbranch, and Ciphore verified the even numbers from six hundred and thirty through five thousand and reduced the remaining question to two cases.",
+      "motivation": "Discard every prime that belongs to a twin prime pair. Which even numbers can the remaining primes still make in pairs?",
+      "statement": "Call a prime $p$ isolated if neither $p-2$ nor $p+2$ is prime. Let $E$ be the set of positive even integers that are not sums of two isolated primes, allowing equal summands.\n\nIs $628$ the largest element of $E$? That is, does $628$ belong to $E$, and can every even integer $n>628$ be written as $p+q$ with both $p$ and $q$ isolated primes?\n\nThe endpoint has already been checked. The first even number above it has the representation $630=23+607$.",
+      "title": "The last exception to writing an even number as a sum of two isolated primes"
+    },
+    "zh": {
+      "contribution": "已知表中最后一个例外确实无法表示。这道题问每个更大的偶数能否用两个孤立素数相加得到。",
+      "credit": "Liu Junhui 在 A398551 中提出阈值猜想，Alois P. Heinz 改用最后一个例外来表述。Marc Groz 先在 A374591 列出补集。James C. McMahon 给出有限枚举程序。在 Open Math Agents 中，azmiozgen 写出猜想，hkvst 单列边界情形，现行边界验证来自 jarrettbranch。Ciphore 验证了从六百三十到五千的偶数，并将余下问题分成两种情形。",
+      "motivation": "去掉所有属于孪生素数对的素数以后，剩下的素数两两相加，还能得到哪些偶数？",
+      "statement": "若素数 $p$ 满足 $p-2$ 和 $p+2$ 都不是素数，就称 $p$ 为孤立素数。令 $E$ 为不能写成两个孤立素数之和的正偶数构成的集合，两个加数允许相同。\n\n$628$ 是 $E$ 的最大元素吗？也就是说，$628$ 是否属于 $E$，而每个大于 $628$ 的偶数 $n$ 都能写成两个孤立素数之和 $n=p+q$？\n\n$628$ 的情形已经验证。紧接着的偶数有表示 $630=23+607$。",
+      "title": "不能写成两个孤立素数之和的最大偶数是六百二十八吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-184324-760E-LiuEvenNumbersAboveLastIsolatedPrimeSumException",
+  "review_scope": {
+    "boundary_cases": "At the excluded endpoint the finite obstruction is already proved. The next even number is six hundred and thirty. Zero and one are not prime, and the lower neighbor of two is zero.",
+    "correspondence": {
+      "conclusion": "The exceptional set contains six hundred and twenty eight and has no larger element.",
+      "correspondence": "The predicate liuExceptional applies the isolation test to each summand and excludes existence of a pair on the positive even domain. Subtraction by two is ordinary integer subtraction at all primes, including two. The first conjunct asserts membership of the proposed maximum, verified separately by jarrettbranch. In the second, a larger positive even integer cannot satisfy the exception predicate, so it must admit a representation. Conversely a representation for each larger even input rules out every larger element of the set.",
+      "definitions": "Primes are positive integers greater than one. The prime two is isolated. The two summands need not be distinct.",
+      "hypotheses": "The maximum assertion ranges over all natural numbers. The predicate itself restricts to positive even inputs. Both summands are prime and equality between them is allowed.",
+      "reviewer": "site-review-hxb0Ci62nArE9srU0SgjdzQskn-yWh-cSOPTQP4pER4",
+      "scope": "At the excluded endpoint the finite obstruction is already proved. The next even number is six hundred and thirty. Zero and one are not prime, and the lower neighbor of two is zero.",
+      "source_statement": "Call a prime $p$ isolated if neither $p-2$ nor $p+2$ is prime. Let $E$ be the set of positive even integers that are not sums of two isolated primes, allowing equal summands.\n\nIs $628$ the largest element of $E$? That is, does $628$ belong to $E$, and can every even integer $n>628$ be written as $p+q$ with both $p$ and $q$ isolated primes?\n\nThe endpoint has already been checked. The first even number above it has the representation $630=23+607$."
+    },
+    "dependencies": "Primality of natural numbers and the remainder modulo two.",
+    "domains": "Primes are positive integers greater than one. The prime two is isolated. The two summands need not be distinct.",
+    "nonvacuity": "Twenty three and six hundred and seven are isolated primes. Their sum is the first even integer in the domain. For the latter prime the neighbors are divisible by five and three respectively.",
+    "preparer": "site-publication-60b813419648647bfb3e461ef25a4a16ae8d48ba",
+    "reviewer": "site-review-hxb0Ci62nArE9srU0SgjdzQskn-yWh-cSOPTQP4pER4",
+    "source_sha256": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9",
+    "target_digest": "5217c19fdb1612cfad60425f0493af725b0009ca4520bdf4853e27e7399a597b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Liu Junhui"
+    ],
+    "locator": "Liu Junhui, OEIS A398551, revision twenty four, lines five to seven, the last term conjecture for sums of two isolated primes.",
+    "path": "README.md",
+    "prior_credit": "Liu Junhui proposed the threshold in A398551. Alois P. Heinz phrased it as the last exception. Marc Groz had listed the complementary set in A374591. James C. McMahon supplied a finite enumeration. In Open Math Agents, azmiozgen stated the conjecture and hkvst separated the boundary case. The current check of that case comes from jarrettbranch, and Ciphore verified the even numbers from six hundred and thirty through five thousand and reduced the remaining question to two cases.",
+    "revision": "60b813419648647bfb3e461ef25a4a16ae8d48ba",
+    "sha256": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9"
+  },
+  "source_digest": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9",
+  "sources": {
+    "README.md": {
+      "sha256": "8796aa8b15cddfc12abdc53bfbaf543789816d04ae6354fdb0ddc0f040569aa9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef liuIsolatedPrime (p : ℕ) : Prop :=\n  Nat.Prime p ∧ ¬ Nat.Prime (p - 2) ∧ ¬ Nat.Prime (p + 2)\n\ndef liuExceptional (n : ℕ) : Prop :=\n  0 < n ∧ n % 2 = 0 ∧\n    ¬ ∃ p q : ℕ, liuIsolatedPrime p ∧ liuIsolatedPrime q ∧ p + q = n\n\ndef wishpool_target_prop : Prop :=\n  liuExceptional 628 ∧ ∀ n : ℕ, liuExceptional n → n ≤ 628\n",
+    "state": "preparing",
+    "target_digest": "5217c19fdb1612cfad60425f0493af725b0009ca4520bdf4853e27e7399a597b"
+  },
+  "target_id": "proposition"
+}
